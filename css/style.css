@@ -74,8 +74,8 @@ ul { list-style: none; }
 /* Шапка-баннер «Враспечатке» (вместо текстового логотипа) */
 .brand-banner img {
   width: auto;
-  height: 46px;
-  border-radius: 13px;
+  height: 68px;
+  border-radius: 16px;
   border: 2px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 6px 18px rgba(0, 25, 85, 0.35);
 }
@@ -260,6 +260,33 @@ ul { list-style: none; }
   margin-top: 10px;
   color: var(--ink-soft);
   max-width: 64ch;
+}
+
+/* Центрированный заголовок с адресами (секция «Как нас найти») */
+.section-head-center { text-align: center; }
+.section-head-center p { margin-left: auto; margin-right: auto; }
+
+.map-head h2 { line-height: 1.15; }
+.map-head-city { display: block; }
+
+.map-head-addresses {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 12px;
+  margin-top: 14px;
+}
+
+.map-head-address {
+  display: inline-block;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  color: var(--blue-dark);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 /* ---------- Карточки категорий ---------- */
@@ -630,6 +657,18 @@ ul { list-style: none; }
   border: 0;
 }
 
+/* Сетка из двух точек на карте */
+.map-points {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.map-point-title {
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
 /* ---------- Подвал ---------- */
 .site-footer {
   margin-top: 64px;
@@ -697,11 +736,11 @@ ul { list-style: none; }
 
 @media (max-width: 720px) {
   .burger { display: flex; }
-  .brand-banner img { height: 36px; }
+  .brand-banner img { height: 50px; border-radius: 13px; }
 
   .main-nav {
     position: fixed;
-    inset: 71px 0 auto 0;
+    inset: 75px 0 auto 0;
     background: var(--white);
     border-bottom: 1px solid var(--blue-100);
     box-shadow: var(--shadow-hover);
@@ -716,7 +755,7 @@ ul { list-style: none; }
   .main-nav a:hover { background: var(--blue-50); color: var(--blue); }
   .main-nav a.active { background: var(--blue); color: var(--white); }
 
-  .cards-grid, .service-list, .contacts-grid { grid-template-columns: 1fr; }
+  .cards-grid, .service-list, .contacts-grid, .map-points { grid-template-columns: 1fr; }
   .perks-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .section { padding: 44px 0; }
   .cta-strip { padding: 32px 26px; }
