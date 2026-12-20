@@ -618,7 +618,7 @@ ul { list-style: none; }
 /* ---------- Контакты ---------- */
 .contacts-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -631,7 +631,10 @@ ul { list-style: none; }
   display: flex;
   gap: 18px;
   align-items: flex-start;
+  min-width: 0;
 }
+
+.contact-card > div { min-width: 0; }
 
 .contact-card .icon {
   width: 52px;
@@ -647,10 +650,11 @@ ul { list-style: none; }
 .contact-card .icon svg { width: 25px; height: 25px; stroke: var(--white); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .contact-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
-.contact-card p { color: var(--ink-soft); font-size: 0.95rem; }
+.contact-card p { color: var(--ink-soft); font-size: 0.95rem; overflow-wrap: anywhere; }
 .contact-card a.big { font-size: 1.2rem; font-weight: 800; color: var(--blue); }
+.contact-card a { overflow-wrap: anywhere; }
 
-.social-row { display: flex; gap: 12px; margin-top: 10px; }
+.social-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
 
 .social-row a {
   display: inline-flex;
@@ -662,6 +666,7 @@ ul { list-style: none; }
   font-weight: 700;
   color: var(--blue-dark);
   transition: 0.2s;
+  max-width: 100%;
 }
 
 .social-row a:hover { background: var(--blue-50); border-color: var(--blue); }
@@ -808,7 +813,8 @@ ul { list-style: none; }
 
 @media (max-width: 720px) {
   .burger { display: flex; }
-  .site-header { padding: 8px 0; }
+  /* На телефонах шапка не фиксируется: прокрученный контент не выглядывает из-под неё */
+  .site-header { position: static; padding: 8px 0; }
   .header-inner { padding: 7px 12px; border-radius: 16px; gap: 12px; }
   .brand-banner img { height: 44px; border-radius: 11px; }
 
@@ -829,7 +835,11 @@ ul { list-style: none; }
   .main-nav a:hover { background: var(--blue-50); color: var(--blue); }
   .main-nav a.active { background: var(--blue); color: var(--white); box-shadow: none; }
 
-  .cards-grid, .service-list, .contacts-grid { grid-template-columns: 1fr; }
+  .cards-grid, .service-list, .contacts-grid { grid-template-columns: minmax(0, 1fr); }
+  .contact-card { padding: 20px; gap: 14px; }
+  .contact-card .icon { width: 46px; height: 46px; border-radius: 13px; }
+  .contact-card a.big { font-size: 1.1rem; }
+  .social-row a { padding: 9px 14px; font-size: 0.9rem; }
   .map-head { margin-bottom: 88px; }
   .map-embed-home iframe { height: 540px; }
   .map-badge { top: 12px; left: 12px; padding: 9px 15px; font-size: 0.95rem; gap: 8px; }
