@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
           next.classList.add("is-active");
           swapping = false;
         }, OUT_MS);
-      }, 1700);
+      }, 2800);
     }
   }
 
