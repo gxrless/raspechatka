@@ -169,6 +169,30 @@ ul { list-style: none; }
   color: var(--blue);
 }
 
+/* Плавно сменяющееся слово в заголовке */
+.rotating-word {
+  display: inline-grid;
+  color: var(--blue);
+  vertical-align: bottom;
+}
+
+.rotating-word-item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.3em);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+}
+
+.rotating-word-item.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotating-word-item { transition: none; transform: none; }
+}
+
 .hero p.lead {
   margin: 18px auto 0;
   font-size: 1.1rem;

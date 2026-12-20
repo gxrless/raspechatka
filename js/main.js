@@ -23,6 +23,25 @@ document.addEventListener("DOMContentLoaded", () => {
     if (a.getAttribute("href") === page) a.classList.add("active");
   });
 
+  // Плавная смена слова в заголовке на главной:
+  // фотографии → документов → визиток → футболок → кружек → и по кругу
+  const rotating = document.querySelector(".rotating-word");
+  if (rotating && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const items = [...rotating.querySelectorAll(".rotating-word-item")];
+    if (items.length > 1) {
+      let current = Math.max(0, items.findIndex((el) => el.classList.contains("is-active")));
+      setInterval(() => {
+        const prev = items[current];
+        current = (current + 1) % items.length;
+        const next = items[current];
+        prev.classList.remove("is-active");
+        prev.setAttribute("aria-hidden", "true");
+        next.removeAttribute("aria-hidden");
+        next.classList.add("is-active");
+      }, 1700);
+    }
+  }
+
   // Карта с двумя точками: на широких экранах показываем крупнее,
   // на узких — мельче, чтобы обе метки помещались в кадр
   const mapFrame = document.querySelector(".map-widget");
