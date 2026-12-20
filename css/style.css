@@ -271,6 +271,7 @@ ul { list-style: none; }
 /* Отступ до карт равен отступу сверху: padding-bottom CTA (64) + padding-top секции (64) */
 .map-head { margin-bottom: 128px; }
 
+.map-head .kicker { margin-bottom: 18px; }
 .map-head h2 { line-height: 1.15; }
 .map-head-city { display: block; }
 
@@ -279,7 +280,12 @@ ul { list-style: none; }
   flex-wrap: wrap;
   justify-content: center;
   gap: 14px 14px;
-  margin-top: 18px;
+  margin-top: 20px;
+}
+
+.map-head p {
+  margin-top: 16px;
+  line-height: 1.7;
 }
 
 .map-head-address {
