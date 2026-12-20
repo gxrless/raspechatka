@@ -23,6 +23,26 @@ document.addEventListener("DOMContentLoaded", () => {
     if (a.getAttribute("href") === page) a.classList.add("active");
   });
 
+  // Карта с двумя точками: на широких экранах показываем крупнее,
+  // на узких — мельче, чтобы обе метки помещались в кадр
+  const mapFrame = document.querySelector(".map-widget");
+  if (mapFrame) {
+    const { ll, pt } = mapFrame.dataset;
+    let mapZoom = 12;
+    const setMapZoom = () => {
+      const z = window.innerWidth >= 720 ? 13 : 12;
+      if (z === mapZoom) return;
+      mapZoom = z;
+      mapFrame.src =
+        "https://yandex.ru/map-widget/v1/?ll=" +
+        encodeURIComponent(ll) +
+        "&z=" + z +
+        "&pt=" + encodeURIComponent(pt);
+    };
+    setMapZoom();
+    window.addEventListener("resize", setMapZoom);
+  }
+
   // Поиск по прайсу (страница «Цены»)
   const search = document.querySelector(".price-search");
   if (search) {

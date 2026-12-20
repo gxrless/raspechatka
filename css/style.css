@@ -669,18 +669,6 @@ ul { list-style: none; }
   border: 0;
 }
 
-/* Сетка из двух точек на карте */
-.map-points {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
-}
-
-.map-point-title {
-  font-size: 1.05rem;
-  margin-bottom: 10px;
-}
-
 /* ---------- Подвал ---------- */
 .site-footer {
   margin-top: 64px;
@@ -767,7 +755,7 @@ ul { list-style: none; }
   .main-nav a:hover { background: var(--blue-50); color: var(--blue); }
   .main-nav a.active { background: var(--blue); color: var(--white); }
 
-  .cards-grid, .service-list, .contacts-grid, .map-points { grid-template-columns: 1fr; }
+  .cards-grid, .service-list, .contacts-grid { grid-template-columns: 1fr; }
   .map-head { margin-bottom: 88px; }
   .perks-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .section { padding: 44px 0; }
