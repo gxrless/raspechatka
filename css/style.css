@@ -3,10 +3,11 @@
    ============================================ */
 
 :root {
+  /* Единый фирменный синий цвет на всём сайте (без градиентов и тёмных вариаций) */
   --blue: #0663f6;
-  --blue-dark: #0047e1;
-  --blue-deep: #0033ad;
-  --blue-light: #3d8bff;
+  --blue-dark: #0663f6;
+  --blue-deep: #0663f6;
+  --blue-light: #0663f6;
   --blue-50: #f2f7ff;
   --blue-100: #e3eeff;
   --blue-200: #c7ddff;
@@ -18,7 +19,7 @@
   --radius-sm: 14px;
   --shadow: 0 10px 30px rgba(6, 99, 246, 0.12);
   --shadow-hover: 0 16px 40px rgba(6, 99, 246, 0.22);
-  --gradient: linear-gradient(135deg, #0a7dff 0%, #0663f6 55%, #0047e1 100%);
+  --gradient: #0663f6;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -738,7 +739,7 @@ ul { list-style: none; }
 /* ---------- Подвал ---------- */
 .site-footer {
   margin-top: 64px;
-  background: var(--blue-deep);
+  background: var(--blue);
   color: var(--white);
   padding: 44px 0 28px;
 }
