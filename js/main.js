@@ -29,15 +29,24 @@ document.addEventListener("DOMContentLoaded", () => {
   if (rotating && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const items = [...rotating.querySelectorAll(".rotating-word-item")];
     if (items.length > 1) {
+      // Сначала старое слово полностью исчезает, и только потом появляется новое —
+      // так слова не накладываются друг на друга.
+      const OUT_MS = 400;
       let current = Math.max(0, items.findIndex((el) => el.classList.contains("is-active")));
+      let swapping = false;
       setInterval(() => {
+        if (swapping) return;
+        swapping = true;
         const prev = items[current];
-        current = (current + 1) % items.length;
-        const next = items[current];
         prev.classList.remove("is-active");
         prev.setAttribute("aria-hidden", "true");
-        next.removeAttribute("aria-hidden");
-        next.classList.add("is-active");
+        setTimeout(() => {
+          current = (current + 1) % items.length;
+          const next = items[current];
+          next.removeAttribute("aria-hidden");
+          next.classList.add("is-active");
+          swapping = false;
+        }, OUT_MS);
       }, 1700);
     }
   }
