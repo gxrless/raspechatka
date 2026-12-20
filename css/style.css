@@ -675,27 +675,27 @@ ul { list-style: none; }
 
 .map-badge {
   position: absolute;
-  top: 16px;
-  left: 16px;
+  top: 18px;
+  left: 18px;
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
+  gap: 10px;
+  padding: 12px 22px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.96);
   border: 1px solid var(--blue-100);
   box-shadow: var(--shadow);
   color: var(--ink);
-  font-weight: 700;
-  font-size: 0.95rem;
+  font-weight: 800;
+  font-size: 1.15rem;
   line-height: 1.2;
   pointer-events: none;
 }
 
 .map-badge svg {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
   stroke: var(--blue);
   fill: none;
@@ -793,7 +793,8 @@ ul { list-style: none; }
   .cards-grid, .service-list, .contacts-grid { grid-template-columns: 1fr; }
   .map-head { margin-bottom: 88px; }
   .map-embed-home iframe { height: 540px; }
-  .map-badge { top: 12px; left: 12px; padding: 7px 13px; font-size: 0.85rem; }
+  .map-badge { top: 12px; left: 12px; padding: 9px 15px; font-size: 0.95rem; gap: 8px; }
+  .map-badge svg { width: 18px; height: 18px; }
   .perks-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .section { padding: 44px 0; }
   .cta-strip { padding: 32px 26px; }
