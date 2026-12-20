@@ -671,7 +671,7 @@ ul { list-style: none; }
 }
 
 /* Карта на главной: просторнее и с подписью */
-.map-embed-home iframe { height: 540px; }
+.map-embed-home iframe { height: 680px; }
 
 .map-badge {
   position: absolute;
@@ -792,7 +792,7 @@ ul { list-style: none; }
 
   .cards-grid, .service-list, .contacts-grid { grid-template-columns: 1fr; }
   .map-head { margin-bottom: 88px; }
-  .map-embed-home iframe { height: 440px; }
+  .map-embed-home iframe { height: 540px; }
   .map-badge { top: 12px; left: 12px; padding: 7px 13px; font-size: 0.85rem; }
   .perks-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .section { padding: 44px 0; }
