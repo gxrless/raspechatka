@@ -738,7 +738,7 @@ ul { list-style: none; }
 /* ---------- Подвал ---------- */
 .site-footer {
   margin-top: 64px;
-  background: var(--blue-dark);
+  background: var(--blue-deep);
   color: var(--white);
   padding: 44px 0 28px;
 }
@@ -782,13 +782,19 @@ ul { list-style: none; }
 
 /* ---------- Внутренняя шапка страницы ---------- */
 .page-hero {
-  background: var(--white);
-  color: var(--ink);
-  padding: 44px 0 0;
+  padding: 24px 0 0;
+}
+
+.page-hero .container {
+  background: var(--gradient);
+  color: var(--white);
+  padding: 48px 48px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 40px rgba(6, 99, 246, 0.22);
 }
 
 .page-hero h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; }
-.page-hero p { margin-top: 10px; color: var(--ink-soft); max-width: 60ch; }
+.page-hero p { margin-top: 10px; opacity: 0.9; max-width: 60ch; }
 
 /* ---------- Адаптив ---------- */
 @media (max-width: 960px) {
@@ -834,4 +840,6 @@ ul { list-style: none; }
   .price-block-head { padding: 18px; }
   .footer-grid { grid-template-columns: 1fr; gap: 24px; }
   .hero { padding: 32px 0; }
+  .page-hero { padding-top: 16px; }
+  .page-hero .container { padding: 30px 24px; border-radius: var(--radius-md); }
 }
