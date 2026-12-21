@@ -43,6 +43,15 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("scroll", setActiveByScroll, { passive: true });
   }
 
+  // Логотип в лендинге: плавный переход к началу страницы вместо перезагрузки
+  document.querySelectorAll('a[href="#top"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      history.replaceState(null, "", "#top");
+    });
+  });
+
   // Плавная смена слова в заголовке на главной:
   // фотографии → документов → визиток → футболок → кружек → и по кругу
   const rotating = document.querySelector(".rotating-word");
