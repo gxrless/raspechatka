@@ -847,7 +847,9 @@ ul { list-style: none; }
   .map-embed-home iframe { height: 540px; }
   .map-badge { top: 12px; left: 12px; padding: 9px 15px; font-size: 0.95rem; gap: 8px; }
   .map-badge svg { width: 18px; height: 18px; }
-  .perks-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .perks-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .perk { padding: 16px 12px; }
+  .perk p { font-size: 0.85rem; }
   .section { padding: 44px 0; }
   .cta-strip { padding: 32px 26px; }
   .price-table td { padding: 13px 18px; font-size: 0.92rem; }
@@ -856,4 +858,14 @@ ul { list-style: none; }
   .hero { padding: 32px 0; }
   .page-hero { padding-top: 16px; }
   .page-hero .container { padding: 30px 24px; border-radius: var(--radius-md); }
+}
+
+/* Очень узкие телефоны: связка «слово — слово» в карточках «Почему мы» должна помещаться */
+@media (max-width: 360px) {
+  .perk { padding: 14px 10px; }
+  .perk p { font-size: 0.83rem; }
+}
+
+@media (max-width: 340px) {
+  .perks-grid { grid-template-columns: 1fr; }
 }
