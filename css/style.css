@@ -305,7 +305,7 @@ ul { list-style: none; }
 
 .map-head .kicker { margin-bottom: 18px; }
 .map-head h2 { line-height: 1.15; }
-.map-head-city { display: block; }
+.map-head-city { display: block; white-space: nowrap; }
 
 .map-head-addresses {
   display: flex;
@@ -331,6 +331,7 @@ ul { list-style: none; }
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.35;
+  white-space: nowrap;
 }
 
 /* ---------- Карточки категорий ---------- */
