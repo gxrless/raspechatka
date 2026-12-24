@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Кнопка почты на странице контактов:
   // mailto открывает любой настроенный почтовый клиент (Яндекс, Mail.ru, Outlook и др.),
-  // а если клиент не настроен — через 1,2 с показываем выбор веб-почты
+  // а если клиент не настроен — почти сразу показываем выбор веб-почты
   const mailLink = document.querySelector(".mail-link");
   const mailOptions = document.querySelector(".mail-options");
   if (mailLink && mailOptions) {
@@ -89,6 +89,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     mailLink.addEventListener("click", (event) => {
       event.preventDefault();
+      // Если меню уже открыто — просто закрываем его
+      if (!mailOptions.hidden) {
+        clearTimeout(mailTimer);
+        hideOptions();
+        return;
+      }
       // Пробуем родной вызов почтовой программы: сработает у любого провайдера
       window.location.href = mailLink.getAttribute("href");
       // Если вкладка не потеряла фокус, значит клиент не открылся — предлагаем веб-почту
@@ -106,15 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
             mailOptions.style.bottom = "";
           }
         }
-      }, 1200);
-    });
-
-    // Повторный клик по кнопке закрывает/открывает меню, не дёргая mailto
-    mailLink.addEventListener("click", (event) => {
-      if (!mailOptions.hidden) {
-        event.preventDefault();
-        hideOptions();
-      }
+      }, 350);
     });
 
     document.addEventListener("click", (event) => {
