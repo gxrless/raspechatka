@@ -71,6 +71,83 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", setMapZoom);
   }
 
+  // Кнопка почты на странице контактов:
+  // mailto открывает любой настроенный почтовый клиент (Яндекс, Mail.ru, Outlook и др.),
+  // а если клиент не настроен — через 1,2 с показываем выбор веб-почты
+  const mailLink = document.querySelector(".mail-link");
+  const mailOptions = document.querySelector(".mail-options");
+  if (mailLink && mailOptions) {
+    let mailTimer;
+    const showOptions = () => {
+      mailOptions.hidden = false;
+      mailLink.setAttribute("aria-expanded", "true");
+    };
+    const hideOptions = () => {
+      mailOptions.hidden = true;
+      mailLink.setAttribute("aria-expanded", "false");
+    };
+
+    mailLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      // Пробуем родной вызов почтовой программы: сработает у любого провайдера
+      window.location.href = mailLink.getAttribute("href");
+      // Если вкладка не потеряла фокус, значит клиент не открылся — предлагаем веб-почту
+      clearTimeout(mailTimer);
+      mailTimer = setTimeout(() => {
+        if (document.hasFocus() && mailOptions.hidden) {
+          showOptions();
+          // Если меню не помещается снизу — раскрываем его вверх над кнопкой
+          const rect = mailOptions.getBoundingClientRect();
+          if (rect.bottom > window.innerHeight - 8) {
+            mailOptions.style.top = "auto";
+            mailOptions.style.bottom = "calc(100% + 8px)";
+          } else {
+            mailOptions.style.top = "";
+            mailOptions.style.bottom = "";
+          }
+        }
+      }, 1200);
+    });
+
+    // Повторный клик по кнопке закрывает/открывает меню, не дёргая mailto
+    mailLink.addEventListener("click", (event) => {
+      if (!mailOptions.hidden) {
+        event.preventDefault();
+        hideOptions();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".mail-wrap")) hideOptions();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") hideOptions();
+    });
+
+    const copyBtn = mailOptions.querySelector(".mail-copy");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(mailLink.dataset.email);
+          copyBtn.textContent = "Адрес скопирован";
+          setTimeout(() => { copyBtn.textContent = "Скопировать адрес"; }, 2000);
+        } catch {
+          // Запасной способ для http/безопасных контекстов, где clipboard API недоступен
+          const field = document.createElement("textarea");
+          field.value = mailLink.dataset.email;
+          field.style.position = "fixed";
+          field.style.opacity = "0";
+          document.body.appendChild(field);
+          field.select();
+          const ok = document.execCommand("copy");
+          field.remove();
+          copyBtn.textContent = ok ? "Адрес скопирован" : mailLink.dataset.email;
+          setTimeout(() => { copyBtn.textContent = "Скопировать адрес"; }, 2000);
+        }
+      });
+    }
+  }
+
   // Поиск по прайсу (страница «Цены»)
   const search = document.querySelector(".price-search");
   if (search) {

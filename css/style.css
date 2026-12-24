@@ -673,6 +673,52 @@ ul { list-style: none; }
 .social-row a:hover { background: var(--blue-50); border-color: var(--blue); }
 .social-row img { width: 26px; height: 26px; border-radius: 7px; }
 
+/* Универсальная кнопка почты: mailto + выбор веб-почты */
+.mail-wrap { position: relative; display: inline-flex; max-width: 100%; }
+
+.mail-options {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  min-width: 220px;
+  padding: 12px;
+  background: var(--white);
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-hover);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mail-options[hidden] { display: none; }
+
+.mail-options-title {
+  padding: 4px 10px 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.mail-options a,
+.mail-options button {
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--blue-dark);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.mail-options a:hover,
+.mail-options button:hover { background: var(--blue-50); }
+
 .map-placeholder {
   margin-top: 32px;
   border-radius: var(--radius-lg);
