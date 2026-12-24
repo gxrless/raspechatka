@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Плавная смена слова в заголовке на главной:
-  // фотографии → документов → визиток → футболок → кружек → и по кругу
+  // фотографий → документов → визиток → футболок → кружек → и по кругу
   const rotating = document.querySelector(".rotating-word");
   if (rotating && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const items = [...rotating.querySelectorAll(".rotating-word-item")];
