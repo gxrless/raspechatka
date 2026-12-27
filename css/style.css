@@ -1287,7 +1287,7 @@ ul { list-style: none; }
 .contacts-page .page-hero {
   padding: 56px 0 52px;
   background: var(--white);
-  border-bottom: 1px solid var(--blue-100);
+  border-bottom: 0;
 }
 
 .contacts-page .page-hero .container {
