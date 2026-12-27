@@ -5,16 +5,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const burger = document.querySelector(".burger");
   const nav = document.querySelector(".main-nav");
   if (burger && nav) {
-    burger.addEventListener("click", () => {
-      burger.classList.toggle("open");
-      nav.classList.toggle("open");
-    });
+    const setMenu = (open) => {
+      burger.classList.toggle("open", open);
+      nav.classList.toggle("open", open);
+      burger.setAttribute("aria-expanded", String(open));
+      burger.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+    };
+    burger.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
     nav.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => {
-        burger.classList.remove("open");
-        nav.classList.remove("open");
-      })
+      a.addEventListener("click", () => setMenu(false))
     );
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        setMenu(false);
+        burger.focus();
+      }
+    });
   }
 
   // Подсветка активного пункта меню
@@ -51,24 +57,30 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Карта с двумя точками: на широких экранах показываем крупнее,
-  // на узких — мельче, чтобы обе метки помещались в кадр
+  // Карта с двумя точками: грузим виджет только по нажатию,
+  // чтобы Яндекс.Карты не ставили cookies до выбора посетителя
   const mapFrame = document.querySelector(".map-widget");
   if (mapFrame) {
     const { ll, pt } = mapFrame.dataset;
-    let mapZoom = 12;
-    const setMapZoom = () => {
-      const z = window.innerWidth >= 720 ? 13 : 12;
-      if (z === mapZoom) return;
-      mapZoom = z;
-      mapFrame.src =
-        "https://yandex.ru/map-widget/v1/?ll=" +
-        encodeURIComponent(ll) +
-        "&z=" + z +
-        "&pt=" + encodeURIComponent(pt);
+    let mapZoom = window.innerWidth >= 720 ? 13 : 12;
+    const mapSrc = (z) =>
+      "https://yandex.ru/map-widget/v1/?ll=" +
+      encodeURIComponent(ll) +
+      "&z=" + z +
+      "&pt=" + encodeURIComponent(pt);
+    const loadMap = () => {
+      mapFrame.src = mapSrc(mapZoom);
+      document.querySelector(".map-facade")?.remove();
+      window.addEventListener("resize", () => {
+        const z = window.innerWidth >= 720 ? 13 : 12;
+        if (z === mapZoom) return;
+        mapZoom = z;
+        mapFrame.src = mapSrc(z);
+      });
     };
-    setMapZoom();
-    window.addEventListener("resize", setMapZoom);
+    const mapButton = document.querySelector(".map-load");
+    if (mapButton) mapButton.addEventListener("click", loadMap);
+    else loadMap();
   }
 
   // Кнопка почты на странице контактов:
@@ -144,27 +156,5 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     }
-  }
-
-  // Поиск по прайсу (страница «Цены»)
-  const search = document.querySelector(".price-search");
-  if (search) {
-    const blocks = document.querySelectorAll(".price-block");
-    const noResults = document.querySelector(".no-results");
-    search.addEventListener("input", () => {
-      const q = search.value.trim().toLowerCase();
-      let visibleTotal = 0;
-      blocks.forEach((block) => {
-        let visibleRows = 0;
-        block.querySelectorAll(".price-table tr").forEach((tr) => {
-          const match = tr.textContent.toLowerCase().includes(q);
-          tr.style.display = match ? "" : "none";
-          if (match) visibleRows++;
-        });
-        block.style.display = visibleRows ? "" : "none";
-        visibleTotal += visibleRows;
-      });
-      if (noResults) noResults.style.display = visibleTotal ? "none" : "block";
-    });
   }
 });

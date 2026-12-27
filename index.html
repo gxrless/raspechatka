@@ -5,32 +5,80 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Враспечатке — печать, фото, ксерокопия</title>
   <meta name="description" content="«Враспечатке»: распечатка документов, печать фото, фото на документы, ксерокопия, полиграфия и сувенирная продукция. Ростов-на-Дону, пр-т Чехова, 42 и ул. Зорге, 22/91. Быстро и недорого.">
-  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="canonical" href="https://gxrless.github.io/raspechatka/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Враспечатке">
+  <meta property="og:title" content="Враспечатке — печать, фото, ксерокопия в Ростове-на-Дону">
+  <meta property="og:description" content="«Враспечатке»: распечатка документов, печать фото, фото на документы, ксерокопия, полиграфия и сувенирная продукция. Ростов-на-Дону, пр-т Чехова, 42 и ул. Зорге, 22/91.">
+  <meta property="og:url" content="https://gxrless.github.io/raspechatka/">
+  <meta property="og:image" content="https://gxrless.github.io/raspechatka/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Враспечатке",
+    "description": "Копицентр в Ростове-на-Дону: печать документов и фото, фото на документы, полиграфия и сувениры.",
+    "url": "https://gxrless.github.io/raspechatka/",
+    "image": "https://gxrless.github.io/raspechatka/assets/og-image.png",
+    "telephone": "+7-928-125-34-52",
+    "email": "vraspechtke@mail.ru",
+    "priceRange": "₽",
+    "address": [
+      {
+        "@type": "PostalAddress",
+        "addressLocality": "Ростов-на-Дону",
+        "streetAddress": "проспект Чехова, 42",
+        "addressCountry": "RU"
+      },
+      {
+        "@type": "PostalAddress",
+        "addressLocality": "Ростов-на-Дону",
+        "streetAddress": "улица Зорге, 22/91",
+        "addressCountry": "RU"
+      }
+    ],
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:15",
+      "closes": "19:00"
+    },
+    "sameAs": ["https://t.me/vraspechatke"]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand brand-banner" href="index.html">
-        <img src="assets/header-banner.png" alt="Враспечатке — печать фото, ксерокопия">
+        <img src="assets/header-banner-560.webp" srcset="assets/header-banner-560.webp 560w, assets/header-banner-840.webp 840w" sizes="(max-width: 720px) 193px, 254px" width="560" height="128" alt="Враспечатке — печать фото, ксерокопия">
       </a>
-      <nav class="main-nav">
+      <nav class="main-nav" id="main-nav">
         <ul>
           <li><a href="index.html">Главная</a></li>
           <li><a href="uslugi.html">Услуги</a></li>
           <li><a href="kontakty.html">Контакты</a></li>
         </ul>
       </nav>
-      <button class="burger" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+      <button class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
     </div>
   </header>
+
+  <main id="main">
 
   <!-- Главный экран -->
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="kicker">Копицентр в Ростове-на-Дону</span>
         <h1>Делаем качественную<br>печать <span class="rotating-word">
           <span class="rotating-word-item is-active">фотографий</span>
           <span class="rotating-word-item" aria-hidden="true">документов</span>
@@ -188,23 +236,34 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
           «Враспечатке» на карте
         </span>
-        <iframe class="map-widget" src="https://yandex.ru/map-widget/v1/?ll=39.680136%2C47.218562&amp;z=12&amp;pt=39.72458%2C47.22283~39.635692%2C47.214293" data-ll="39.680136,47.218562" data-pt="39.72458,47.22283~39.635692,47.214293" loading="lazy" title="«Враспечатке» на карте — Ростов-на-Дону: проспект Чехова, 42 и улица Зорге, 22/91"></iframe>
+        <iframe class="map-widget" data-ll="39.680136,47.218562" data-pt="39.72458,47.22283~39.635692,47.214293" loading="lazy" title="«Враспечатке» на карте — Ростов-на-Дону: проспект Чехова, 42 и улица Зорге, 22/91"></iframe>
+        <div class="map-facade">
+          <svg class="map-facade-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <p class="map-facade-title">Карта загрузится по нажатию</p>
+          <p class="map-facade-note">Виджет Яндекс.Карт подключится только после нажатия.</p>
+          <div class="map-facade-actions">
+            <button type="button" class="map-load">Показать карту</button>
+            <a class="map-external" href="https://yandex.ru/maps/?text=Ростов-на-Дону, проспект Чехова, 42" target="_blank" rel="noopener">Открыть в Яндекс.Картах</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
+
+  </main>
 
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <img src="assets/logo.png" alt="Логотип «Враспечатке»">
+            <img src="assets/logo-96.png" width="96" height="96" alt="Логотип «Враспечатке»">
             <b>Враспечатке</b>
           </div>
           <p>Копицентр полного цикла: печать документов и фото, фото на документы, полиграфия и сувениры с вашим изображением.</p>
         </div>
         <div>
-          <h4>Разделы</h4>
+          <h3>Разделы</h3>
           <ul>
             <li><a href="index.html">Главная</a></li>
             <li><a href="uslugi.html">Услуги</a></li>
@@ -212,7 +271,7 @@
           </ul>
         </div>
         <div>
-          <h4>Популярное</h4>
+          <h3>Популярное</h3>
           <ul>
             <li><a href="uslugi.html#foto-dokumenty">Фото на паспорт</a></li>
             <li><a href="uslugi.html#fotopechat">Печать фото 10×15</a></li>
@@ -221,7 +280,7 @@
           </ul>
         </div>
         <div>
-          <h4>Контакты</h4>
+          <h3>Контакты</h3>
           <ul>
             <li><a href="tel:+79281253452">+7 (928) 125-34-52</a></li>
             <li><a href="mailto:vraspechtke@mail.ru">vraspechtke@mail.ru</a></li>
