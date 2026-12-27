@@ -57,30 +57,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Карта с двумя точками: грузим виджет только по нажатию,
-  // чтобы Яндекс.Карты не ставили cookies до выбора посетителя
+  // Карта с двумя точками: на широких экранах показываем крупнее,
+  // на узких — мельче, чтобы обе метки помещались в кадр
   const mapFrame = document.querySelector(".map-widget");
   if (mapFrame) {
     const { ll, pt } = mapFrame.dataset;
-    let mapZoom = window.innerWidth >= 720 ? 13 : 12;
-    const mapSrc = (z) =>
-      "https://yandex.ru/map-widget/v1/?ll=" +
-      encodeURIComponent(ll) +
-      "&z=" + z +
-      "&pt=" + encodeURIComponent(pt);
-    const loadMap = () => {
-      mapFrame.src = mapSrc(mapZoom);
-      document.querySelector(".map-facade")?.remove();
-      window.addEventListener("resize", () => {
-        const z = window.innerWidth >= 720 ? 13 : 12;
-        if (z === mapZoom) return;
-        mapZoom = z;
-        mapFrame.src = mapSrc(z);
-      });
+    let mapZoom = 12;
+    const setMapZoom = () => {
+      const z = window.innerWidth >= 720 ? 13 : 12;
+      if (z === mapZoom) return;
+      mapZoom = z;
+      mapFrame.src =
+        "https://yandex.ru/map-widget/v1/?ll=" +
+        encodeURIComponent(ll) +
+        "&z=" + z +
+        "&pt=" + encodeURIComponent(pt);
     };
-    const mapButton = document.querySelector(".map-load");
-    if (mapButton) mapButton.addEventListener("click", loadMap);
-    else loadMap();
+    setMapZoom();
+    window.addEventListener("resize", setMapZoom);
   }
 
   // Кнопка почты на странице контактов:

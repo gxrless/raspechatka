@@ -1286,7 +1286,7 @@ ul { list-style: none; }
 /* Шапка внутренней страницы */
 .contacts-page .page-hero {
   padding: 56px 0 52px;
-  background: var(--blue-50);
+  background: var(--white);
   border-bottom: 1px solid var(--blue-100);
 }
 
@@ -1613,7 +1613,7 @@ ul { list-style: none; }
   overflow: hidden;
   border: 1px solid var(--blue-200);
   border-radius: 6px;
-  background: var(--blue-50);
+  background: var(--white);
   box-shadow: none;
 }
 
@@ -1622,6 +1622,7 @@ ul { list-style: none; }
   width: 100%;
   height: 420px;
   border: 0;
+  background: var(--white);
 }
 
 .contacts-page .cta-strip {
@@ -1852,7 +1853,7 @@ ul { list-style: none; }
   .contacts-page .btn:active { transform: none; }
 }
 
-/* ---------- Доступность и заглушка карты ---------- */
+/* ---------- Доступность ---------- */
 .skip-link {
   position: fixed;
   top: 8px;
@@ -1885,84 +1886,3 @@ ul { list-style: none; }
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-
-.map-facade {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 24px;
-  background: var(--blue-50);
-  text-align: center;
-}
-
-.map-facade-icon {
-  width: 46px;
-  height: 46px;
-  margin-bottom: 4px;
-  stroke: var(--blue);
-  fill: none;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.map-facade-title {
-  color: var(--ink);
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.map-facade-note {
-  max-width: 40ch;
-  color: var(--ink-soft);
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
-.map-facade-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 8px;
-}
-
-.map-load,
-.map-external {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 22px;
-  border-radius: 999px;
-  font: inherit;
-  font-size: 0.95rem;
-  font-weight: 700;
-  line-height: 1.2;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-}
-
-.map-load {
-  border: 1.5px solid var(--blue);
-  background: var(--blue);
-  color: var(--white);
-}
-
-.map-load:hover {
-  background: var(--white);
-  color: var(--blue);
-}
-
-.map-external {
-  border: 1.5px solid var(--blue-200);
-  background: var(--white);
-  color: var(--blue);
-}
-
-.map-external:hover { border-color: var(--blue); }
